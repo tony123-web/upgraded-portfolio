@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Insights | Armstrong Anthony{% endblock %}
+
+{% block content %}
+
+<section class="insights-page">
+
+    <div class="insights-page-hero">
+        <span class="section-eyebrow">THOUGHTS & KNOWLEDGE</span>
+
+        <h1>Insights & <span>Articles</span></h1>
+
+        <p>
+            Technical knowledge, practical lessons, tutorials, and
+            reflections from my journey across engineering,
+            software development, education, and entrepreneurship.
+        </p>
+    </div>
+
+    <div class="insights-page-grid">
+
+        {% for article in articles %}
+
+            <article class="insight-page-card">
+
+                <a href="{% url 'insights:detail' article.slug %}"
+                   class="insight-page-image">
+
+                    {% if article.cover_image %}
+                        <img src="{{ article.cover_image.url }}"
+                             alt="{{ article.title }}">
+                    {% else %}
+                        <div class="insight-image-placeholder">
+                            <span>AA</span>
+                        </div>
+                    {% endif %}
+
+                </a>
+
+                <div class="insight-page-content">
+
+                    {% if article.category %}
+                        <span class="insight-category">
+                            {{ article.category.name }}
+                        </span>
+                    {% endif %}
+
+                    <h2>
+                        <a href="{% url 'insights:detail' article.slug %}">
+                            {{ article.title }}
+                        </a>
+                    </h2>
+
+                    <p>{{ article.excerpt }}</p>
+
+                    <div class="insight-article-meta">
+                        {% if article.published_at %}
+                            <span>{{ article.published_at|date:"M d, Y" }}</span>
+                        {% endif %}
+
+                        <span>By {{ article.author_name }}</span>
+                    </div>
+
+                    <a href="{% url 'insights:detail' article.slug %}"
+                       class="insight-read-link">
+                        Read Article <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="insights-empty-state">
+                <h2>Articles are coming soon.</h2>
+                <p>
+                    I'm working on sharing practical knowledge,
+                    technical explanations, and lessons from my work.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

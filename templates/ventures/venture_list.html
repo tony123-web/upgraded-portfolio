@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ventures | Armstrong Anthony{% endblock %}
+
+{% block content %}
+
+<section class="ventures-page">
+
+    <div class="ventures-page-hero">
+        <span class="section-eyebrow">WHAT I'M BUILDING</span>
+
+        <h1>Ventures & <span>Initiatives</span></h1>
+
+        <p>
+            Beyond software development and engineering, I explore
+            ideas, build initiatives, and create opportunities through
+            technology and entrepreneurship.
+        </p>
+    </div>
+
+    <div class="ventures-page-grid">
+
+        {% for venture in ventures %}
+
+            <article class="venture-page-card">
+
+                {% if venture.logo %}
+                    <div class="venture-page-logo">
+                        <img src="{{ venture.logo.url }}"
+                             alt="{{ venture.name }} logo">
+                    </div>
+                {% endif %}
+
+                <div class="venture-page-content">
+
+                    <span class="venture-status">
+                        {{ venture.get_status_display }}
+                    </span>
+
+                    <h2>{{ venture.name }}</h2>
+
+                    {% if venture.tagline %}
+                        <h3>{{ venture.tagline }}</h3>
+                    {% endif %}
+
+                    <p>{{ venture.short_description }}</p>
+
+                    {% if venture.divisions.all %}
+                        <div class="venture-divisions">
+
+                            <h4>Areas of Operation</h4>
+
+                            <ul>
+                                {% for division in venture.divisions.all %}
+                                    {% if division.is_active %}
+                                        <li>{{ division.name }}</li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+
+                        </div>
+                    {% endif %}
+
+                    <a href="{% url 'ventures:detail' venture.slug %}"
+                       class="venture-details-link">
+                        Explore Venture <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="ventures-empty-state">
+                <h2>New initiatives are in progress.</h2>
+                <p>
+                    This space will showcase the ventures and initiatives
+                    I'm building as they develop.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

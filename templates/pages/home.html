@@ -1,0 +1,480 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Armstrong Anthony | Engineer, Developer, Educator{% endblock %}
+
+{% block meta_description %}
+Mechanical Engineering student, Python backend developer, technology educator and entrepreneur building practical solutions.
+{% endblock %}
+
+{% block content %}
+
+<section class="hero container">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            Welcome to my portfolio
+        </div>
+
+        <h1>
+            Building.
+            <span>Engineering.</span>
+            Creating Opportunities.
+        </h1>
+
+        <p class="hero-description">
+            I'm Armstrong Anthony — a Mechanical Engineering student,
+            Python backend developer, technology educator and entrepreneur.
+            I combine engineering thinking and technology to build practical
+            solutions and create opportunities.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+                Explore My Work
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Let's Connect
+            </a>
+        </div>
+
+        <div class="hero-social">
+            Find me across social media:
+            <a href="https://linkall.pythonanywhere.com/u/RevTech/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Connect With Me ↗
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-image-wrapper">
+        <img
+            src="/static/images/profile.jpg"
+            alt="Portrait of Armstrong Anthony"
+            class="hero-image"
+        >
+    </div>
+
+</section>
+
+<section class="expertise-section container" id="expertise">
+    <div class="section-heading">
+        <span class="section-label">MY PROFESSIONAL DIMENSIONS</span>
+        <h2>Different disciplines. <span>One vision.</span></h2>
+        <p>
+            I bring together engineering, technology, education and
+            entrepreneurship to solve problems and create practical opportunities.
+        </p>
+    </div>
+
+    <div class="expertise-grid">
+
+        <article class="expertise-card">
+            <img src="{% static 'images/engineering.jpg' %}"
+                 alt="Mechanical engineering and machine design illustration"
+                 class="expertise-image"
+                 loading="lazy"
+            >
+            <span class="expertise-number">01</span>
+            <h3>Engineering</h3>
+            <p>
+                A Mechanical Engineering student developing an interest
+                in machine design, engineering principles and practical
+                problem-solving.
+            </p>
+        </article>
+
+        <article class="expertise-card">
+            <img src="{% static 'images/software-development.jpg' %}"
+             alt="Python and Django software development illustration"
+             class="expertise-image"
+             loading="lazy"
+            >
+            <span class="expertise-number">02</span>
+            <h3>Software Development</h3>
+            <p>
+                A Python backend developer building web applications,
+                database-driven systems and practical digital solutions
+                with Django.
+            </p>
+        </article>
+
+        <article class="expertise-card">
+            <img src="{% static 'images/education.jpg' %}"
+                 alt="Technology education and learning illustration"
+                 class="expertise-image"
+                 loading="lazy"
+            >
+            <span class="expertise-number">03</span>
+            <h3>Education</h3>
+            <p>
+                Sharing technology knowledge and helping beginners
+                develop practical programming skills through training
+                and digital learning platforms.
+            </p>
+        </article>
+
+        <article class="expertise-card">
+            <img src="{% static 'images/entrepreneurship.webp' %}"
+                 alt="Entrepreneurship and business growth illustration"
+                 class="expertise-image"
+                 loading="lazy"
+            >
+            <span class="expertise-number">04</span>
+            <h3>Entrepreneurship</h3>
+            <p>
+                Building RevTech Network initiatives around technology
+                education, digital events and laptop and smartphone
+                sourcing.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+
+<section class="projects-section container" id="projects">
+    <div class="section-heading">
+        <span class="section-label">SELECTED WORK</span>
+        <h2>Projects I've <span>Built.</span></h2>
+        <p>
+            A selection of applications and practical solutions
+            I've developed through software, engineering and technology.
+        </p>
+    </div>
+
+    <div class="projects-grid">
+        {% for project in featured_projects %}
+            <article class="project-card">
+
+                {% if project.thumbnail %}
+                    <div class="project-image-wrapper">
+                        <a href="{% url 'projects:detail' project.slug %}">
+                            <img
+                                src="{{ project.thumbnail.url }}"
+                                alt="{{ project.title }}"
+                                class="project-image"
+                                loading="lazy"
+                            >
+                        </a>
+                    </div>
+                {% endif %}
+
+                <div class="project-content">
+                    <a href="{% url 'projects:detail' project.slug %}">
+                        <span class="project-category">
+                            {{ project.get_category_display }}
+                        </span>
+
+                        <h3>
+                                {{ project.title }}
+                        </h3>
+
+                        <p>{{ project.short_description }}</p>
+                    </a>
+                    {% if project.technologies.all %}
+                        <div class="project-technologies">
+                            {% for technology in project.technologies.all %}
+                                <span>{{ technology.name }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="project-links">
+                        {% if project.live_url %}
+                            <a href="{{ project.live_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Live Project ↗
+                            </a>
+                        {% endif %}
+
+                        {% if project.github_url %}
+                            <a href="{{ project.github_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Source Code ↗
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </article>
+        {% empty %}
+            <div class="projects-empty">
+                <p>Selected projects will be showcased here soon.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+<section class="ventures-section container" id="ventures">
+    <div class="section-heading">
+        <span class="section-label">ENTREPRENEURSHIP</span>
+        <h2>Building through <span>RevTech Network.</span></h2>
+        <p>
+            RevTech Network is an initiative focused on using technology
+            to make learning, digital events and access to technology
+            more accessible.
+        </p>
+    </div>
+
+    <div class="ventures-grid">
+        {% for venture in featured_ventures %}
+            <article class="venture-card">
+                <a href="{% url 'ventures:detail' venture.slug %}">
+                    {% if venture.logo %}
+                        <div class="venture-logo-wrapper">
+                            <img
+                                src="{{ venture.logo.url }}"
+                                alt="{{ venture.name }} logo"
+                                class="venture-logo"
+                                loading="lazy"
+                            >
+                        </div>
+                    {% endif %}
+                 </a>
+                <div class="venture-content">
+                    <a href="{% url 'ventures:detail' venture.slug %}">
+                        <span class="venture-status">
+                        {{ venture.get_status_display }}
+                    </span>
+
+                        <h3>
+                            {{ venture.name }}
+                        </h3>
+
+                        <p class="venture-tagline">
+                            {{ venture.tagline }}
+                        </p>
+
+                        <p>{{ venture.short_description }}</p>
+                    </a>
+
+
+                    {% with divisions=venture.divisions.all %}
+                        {% if divisions %}
+                            <div class="venture-divisions">
+                                {% for division in divisions %}
+                                    {% if division.is_published %}
+                                        <div class="division-item">
+                                            <h4>{{ division.name }}</h4>
+
+                                            <p>{{ division.short_description }}</p>
+
+                                            {% if division.website_url %}
+                                                <a href="{{ division.website_url }}"
+                                                   target="_blank"
+                                                   rel="noopener noreferrer">
+                                                    Explore ↗
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+
+
+                    {% if venture.website_url %}
+                        <a href="{{ venture.website_url }}"
+                           class="venture-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Visit Venture ↗
+                        </a>
+                    {% endif %}
+                </div>
+
+            </article>
+        {% empty %}
+            <div class="ventures-empty">
+                <p>My entrepreneurial initiatives will be showcased here soon.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+<section class="journey-section container" id="experience">
+    <div class="section-heading">
+        <span class="section-label">MY JOURNEY</span>
+        <h2>Learning, working & <span>growing.</span></h2>
+        <p>
+            My academic journey and practical experiences continue
+            to shape how I approach engineering, technology and problem-solving.
+        </p>
+    </div>
+
+    <div class="journey-grid">
+
+        <!-- EDUCATION -->
+        <div class="journey-column">
+            <h3 class="journey-column-title">Education</h3>
+
+            {% for education in featured_education %}
+                <article class="journey-card">
+                    <span class="journey-date">
+                        {{ education.start_date|date:"Y" }}
+                        {% if education.end_date %}
+                            — {{ education.end_date|date:"Y" }}
+                        {% elif education.is_current %}
+                            — Present
+                        {% endif %}
+                    </span>
+
+                    <h4>{{ education.qualification }}</h4>
+
+                    <p class="journey-institution">
+                        {{ education.institution }}
+                    </p>
+
+                    {% if education.field_of_study %}
+                        <p>{{ education.field_of_study }}</p>
+                    {% endif %}
+
+                    {% if education.description %}
+                        <p>{{ education.description }}</p>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p class="journey-empty">
+                    Education details will be added soon.
+                </p>
+            {% endfor %}
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div class="journey-column">
+            <h3 class="journey-column-title">Experience</h3>
+
+            {% for experience in featured_experience %}
+                <article class="journey-card">
+                    <span class="journey-date">
+                        {{ experience.start_date|date:"M Y" }}
+                        —
+                        {% if experience.is_current %}
+                            Present
+                        {% elif experience.end_date %}
+                            {{ experience.end_date|date:"M Y" }}
+                        {% else %}
+                            Date not specified
+                        {% endif %}
+                    </span>
+
+                    <h4>{{ experience.title }}</h4>
+
+                    <p class="journey-institution">
+                        {{ experience.organization }}
+                    </p>
+
+                    {% if experience.location %}
+                        <p>{{ experience.location }}</p>
+                    {% endif %}
+
+                    {% if experience.description %}
+                        <p>{{ experience.description }}</p>
+                    {% endif %}
+
+                    {% if experience.achievements %}
+                        <p>{{ experience.achievements|linebreaksbr }}</p>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <p class="journey-empty">
+                    Experience details will be added soon.
+                </p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+
+<section class="insights-section container" id="insights">
+    <div class="section-heading">
+        <span class="section-label">THOUGHTS & KNOWLEDGE</span>
+        <h2>Latest <span>Insights.</span></h2>
+        <p>
+            Technical knowledge, practical lessons and ideas from
+            my journey across engineering and technology.
+        </p>
+    </div>
+
+    <div class="insights-grid">
+        {% for article in latest_articles %}
+            <article class="insight-card">
+
+                {% if article.cover_image %}
+                    <div class="insight-image-wrapper">
+                        <img
+                            src="{{ article.cover_image.url }}"
+                            alt="{{ article.title }}"
+                            class="insight-image"
+                            loading="lazy"
+                        >
+                    </div>
+                {% endif %}
+
+                <div class="insight-content">
+                    <span class="insight-category">
+                        {{ article.category.name }}
+                    </span>
+
+                    <span class="insight-date">
+                        {{ article.published_at|date:"M d, Y" }}
+                    </span>
+
+                    <h3>{{ article.title }}</h3>
+
+                    <p>{{ article.excerpt }}</p>
+
+                    <a href="{% url 'insights:detail' article.slug %}"
+                       class="insight-link">
+                        Read Article ↗
+                    </a>
+                </div>
+
+            </article>
+        {% empty %}
+            <div class="insights-empty">
+                <p>Articles and insights will be published here soon.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+<section class="home-contact-section container" id="contact">
+    <div class="home-contact-content">
+        <span class="section-label">HAVE SOMETHING IN MIND?</span>
+
+        <h2>Let's build something <span>meaningful.</span></h2>
+
+        <p>
+            Have a project, collaboration, business opportunity or
+            technical question? Let's start a conversation.
+        </p>
+
+        <div class="home-contact-actions">
+            <a href="{% url 'contact:contact' %}" class="btn btn-primary">
+                Get In Touch
+            </a>
+
+            <a href="https://linkall.pythonanywhere.com/u/RevTech/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline">
+                Connect on Social Media ↗
+            </a>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

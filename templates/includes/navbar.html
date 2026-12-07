@@ -1,0 +1,64 @@
+<header class="site-header">
+    <nav class="navbar container">
+
+        <a href="{% url 'core:home' %}" class="brand">
+            <span class="brand-mark">AA</span>
+            <span>Armstrong Anthony</span>
+        </a>
+
+        <div class="desktop-nav">
+            <a href="{% url 'core:home' %}">Home</a>
+            <a href="{% url 'core:about' %}">About</a>
+            <a href="{% url 'core:expertise' %}">Expertise</a>
+            <a href="{% url 'projects:list' %}">Projects</a>
+            <a href="{% url 'ventures:list' %}">Ventures</a>
+            <a href="{% url 'insights:list' %}">Insights</a>
+            <a href="{% url 'contact:contact' %}">Contact</a>
+            <a href="{% url 'core:experience' %}">Experience & Education</a>
+            <a href="{% url 'core:resume' %}" class="nav-cta">Resume</a>
+        </div>
+
+    </nav>
+</header>
+
+<nav class="mobile-nav">
+    <a href="{% url 'core:home' %}" class="mobile-nav-item active">
+        <span>⌂</span>
+        <small>Home</small>
+    </a>
+
+    <a href="{% url 'projects:list' %}" class="mobile-nav-item">
+        <span>▣</span>
+        <small>Projects</small>
+    </a>
+
+    <a href="{% url 'ventures:list' %}" class="mobile-nav-item">
+        <span>◇</span>
+        <small>Ventures</small>
+    </a>
+
+    <a href="{% url 'core:expertise' %}" class="mobile-nav-item">
+        <span>▣</span>
+        <small>Expertise</small>
+    </a>
+
+    <a href="{% url 'core:experience' %}" class="mobile-nav-item">
+        <span>◇</span>
+        <small>Education</small>
+    </a>
+
+    <a href="{% url 'core:resume' %}" class="mobile-nav-item">
+        <span>◎</span>
+        <small>Resume</small>
+    </a>
+
+<!--    <a href="{% url 'core:about' %}" class="mobile-nav-item">-->
+<!--        <span>◎</span>-->
+<!--        <small>About</small>-->
+<!--    </a>-->
+
+    <a href="{% url 'contact:contact' %}" class="mobile-nav-item">
+        <span>✉</span>
+        <small>Contact</small>
+    </a>
+</nav>

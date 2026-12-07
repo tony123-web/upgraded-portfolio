@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}Contact Me | Armstrong Anthony{% endblock %}
+
+{% block meta_description %}
+Get in touch with Armstrong Anthony for software development,
+engineering collaborations, technology education and business inquiries.
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-section container">
+
+    <div class="contact-intro">
+        <span class="section-label">LET'S CONNECT</span>
+
+        <h1>Have a project or <span>an idea?</span></h1>
+
+        <p>
+            Whether you're interested in working together, discussing
+            a project, learning technology or exploring an opportunity,
+            I'd be glad to hear from you.
+        </p>
+    </div>
+
+    <div class="contact-layout">
+
+        <div class="contact-details">
+            <h2>Start a conversation.</h2>
+
+            <p>
+                Use the form to send me a message. I'll review your
+                inquiry and get back to you.
+            </p>
+
+            <div class="contact-detail-item">
+                <span>Email</span>
+                {% if site_settings and site_settings.contact_email %}
+                    <a href="mailto:{{ site_settings.contact_email }}">
+                        Contact through email
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="contact-detail-item">
+                <span>Social Media</span>
+                <a href="https://linkall.pythonanywhere.com/u/RevTech/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Find me across social media ↗
+                </a>
+            </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="form-message {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="contact-form">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

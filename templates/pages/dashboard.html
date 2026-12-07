@@ -1,0 +1,224 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Armstrong Anthony{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div>
+                <span class="section-label">ADMINISTRATION</span>
+                <h1>Welcome to your Dashboard.</h1>
+                <p>Monitor your portfolio content and website activity.</p>
+            </div>
+
+            <a href="{% url 'core:home' %}" class="dashboard-website-link">
+                View Website ↗
+            </a>
+        </div>
+
+        <!-- Statistics -->
+        <div class="dashboard-stats">
+
+            <div class="dashboard-stat-card">
+                <span>Published Projects</span>
+                <h2>{{ total_projects }}</h2>
+                <a href="{% url 'admin:projects_project_changelist' %}">
+                    Manage Projects ↗
+                </a>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <span>Published Articles</span>
+                <h2>{{ total_articles }}</h2>
+                <a href="{% url 'admin:insights_article_changelist' %}">
+                    Manage Articles ↗
+                </a>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <span>Published Ventures</span>
+                <h2>{{ total_ventures }}</h2>
+                <a href="{% url 'admin:ventures_venture_changelist' %}">
+                    Manage Ventures ↗
+                </a>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <span>Professional Experiences</span>
+                <h2>{{ total_experiences }}</h2>
+                <a href="{% url 'admin:core_experience_changelist' %}">
+                    Manage Experience ↗
+                </a>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <span>Active Skills</span>
+                <h2>{{ total_skills }}</h2>
+                <a href="{% url 'admin:core_skill_changelist' %}">
+                    Manage Skills ↗
+                </a>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <span>Total Inquiries</span>
+                <h2>{{ total_inquiries }}</h2>
+                <a href="{% url 'admin:contact_inquiry_changelist' %}">
+                    View Inquiries ↗
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Activity and Inquiries -->
+        <div class="dashboard-content-grid">
+
+            <div class="dashboard-panel">
+                <div class="dashboard-panel-header">
+                    <div>
+                        <h2>Recent Inquiries</h2>
+                        <p>Latest messages from your visitors.</p>
+                    </div>
+
+                    <a href="{% url 'admin:contact_inquiry_changelist' %}">
+                        View All ↗
+                    </a>
+                </div>
+
+                <div class="dashboard-inquiry-summary">
+                    <span>New Inquiries</span>
+                    <strong>{{ new_inquiries }}</strong>
+                </div>
+
+                {% for inquiry in recent_inquiries %}
+                    <div class="dashboard-activity-item">
+                        <div>
+                            <h3>{{ inquiry.subject }}</h3>
+                            <p>
+                                {{ inquiry.name }} ·
+                                {{ inquiry.created_at|date:"M d, Y" }}
+                            </p>
+                        </div>
+
+                        <span class="dashboard-status status-{{ inquiry.status }}">
+                            {{ inquiry.get_status_display }}
+                        </span>
+                    </div>
+                {% empty %}
+                    <p class="dashboard-empty">
+                        No inquiries received yet.
+                    </p>
+                {% endfor %}
+            </div>
+
+            <!-- Recent Articles -->
+            <div class="dashboard-panel">
+                <div class="dashboard-panel-header">
+                    <div>
+                        <h2>Recent Articles</h2>
+                        <p>Your latest published insights.</p>
+                    </div>
+
+                    <a href="{% url 'admin:insights_article_changelist' %}">
+                        View All ↗
+                    </a>
+                </div>
+
+                {% for article in recent_articles %}
+                    <div class="dashboard-activity-item">
+                        <div>
+                            <h3>{{ article.title }}</h3>
+                            <p>
+                                {{ article.published_at|date:"M d, Y" }}
+                            </p>
+                        </div>
+
+                        <span class="dashboard-status status-published">
+                            Published
+                        </span>
+                    </div>
+                {% empty %}
+                    <p class="dashboard-empty">
+                        No published articles yet.
+                    </p>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <!-- Website Configuration -->
+        <div class="dashboard-panel dashboard-configuration">
+            <div class="dashboard-panel-header">
+                <div>
+                    <h2>Website Configuration</h2>
+                    <p>Check your essential portfolio settings.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-config-grid">
+
+                <div class="dashboard-config-item">
+                    <span>Professional Profile</span>
+
+                    {% if profile %}
+                        <strong class="config-complete">Available</strong>
+                    {% else %}
+                        <strong class="config-missing">Not Configured</strong>
+                    {% endif %}
+
+                    <a href="{% url 'admin:core_profile_changelist' %}">
+                        Manage Profile ↗
+                    </a>
+                </div>
+
+                <div class="dashboard-config-item">
+                    <span>Resume / CV</span>
+
+                    {% if site_settings and site_settings.resume %}
+                        <strong class="config-complete">Uploaded</strong>
+                    {% else %}
+                        <strong class="config-missing">Not Uploaded</strong>
+                    {% endif %}
+
+                    <a href="{% url 'admin:core_sitesettings_changelist' %}">
+                        Manage Settings ↗
+                    </a>
+                </div>
+
+                <div class="dashboard-config-item">
+                    <span>Contact Email</span>
+
+                    {% if site_settings and site_settings.contact_email %}
+                        <strong class="config-complete">Configured</strong>
+                    {% else %}
+                        <strong class="config-missing">Not Configured</strong>
+                    {% endif %}
+
+                    <a href="{% url 'admin:core_sitesettings_changelist' %}">
+                        Manage Settings ↗
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Admin Shortcuts -->
+        <div class="dashboard-panel dashboard-shortcuts">
+            <h2>Administration Shortcuts</h2>
+            <p>Manage your website content through Django Admin.</p>
+
+            <div class="dashboard-shortcut-links">
+                <a href="{% url 'admin:index' %}">Open Django Admin ↗</a>
+                <a href="{% url 'admin:projects_project_changelist' %}">Projects ↗</a>
+                <a href="{% url 'admin:insights_article_changelist' %}">Insights ↗</a>
+                <a href="{% url 'admin:contact_inquiry_changelist' %}">Inquiries ↗</a>
+                <a href="{% url 'admin:core_sitesettings_changelist' %}">Site Settings ↗</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

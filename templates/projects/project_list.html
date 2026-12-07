@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Projects | Armstrong Anthony{% endblock %}
+
+{% block content %}
+
+<section class="projects-page">
+
+    <div class="projects-page-hero">
+        <span class="section-eyebrow">MY WORK</span>
+        <h1>Projects & <span>Experiments</span></h1>
+        <p>
+            A collection of applications, engineering explorations,
+            and practical solutions I've worked on.
+        </p>
+    </div>
+
+    <div class="projects-page-grid">
+
+        {% for project in projects %}
+            <article class="project-page-card">
+
+                <a href="{% url 'projects:detail' project.slug %}"
+                   class="project-page-image">
+
+                    {% if project.thumbnail %}
+                        <img src="{{ project.thumbnail.url }}"
+                             alt="{{ project.title }}">
+                    {% else %}
+                        <div class="project-image-placeholder">
+                            <span>{{ project.title|first|upper }}</span>
+                        </div>
+                    {% endif %}
+
+                </a>
+
+                <div class="project-page-content">
+
+                    <span class="project-category">
+                        {{ project.get_category_display }}
+                    </span>
+
+                    <h2>
+                        <a href="{% url 'projects:detail' project.slug %}">
+                            {{ project.title }}
+                        </a>
+                    </h2>
+
+                    <p>{{ project.short_description }}</p>
+
+                    <div class="project-technologies">
+                        {% for technology in project.technologies.all %}
+                            <span>{{ technology.name }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <a href="{% url 'projects:detail' project.slug %}"
+                       class="project-details-link">
+                        View Project <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="projects-empty-state">
+                <h2>Projects are coming soon.</h2>
+                <p>
+                    I'm currently documenting my work and building
+                    practical solutions. Check back soon.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,142 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ project.title }} | Armstrong Anthony{% endblock %}
+
+{% block content %}
+
+<section class="project-detail-page">
+
+    <div class="project-detail-hero">
+
+        <a href="{% url 'projects:list' %}" class="back-to-projects">
+            ← Back to Projects
+        </a>
+
+        <span class="section-eyebrow">
+            {{ project.get_category_display }}
+        </span>
+
+        <h1>{{ project.title }}</h1>
+
+        <p>{{ project.short_description }}</p>
+
+        <div class="project-detail-actions">
+
+            {% if project.live_url %}
+                <a href="{{ project.live_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary">
+                    Visit Live Project ↗
+                </a>
+            {% endif %}
+
+            {% if project.github_url %}
+                <a href="{{ project.github_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-secondary">
+                    View Source Code ↗
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% if project.thumbnail %}
+        <div class="project-detail-thumbnail">
+            <img src="{{ project.thumbnail.url }}"
+                 alt="{{ project.title }}">
+        </div>
+    {% endif %}
+
+    <div class="project-detail-layout">
+
+        <div class="project-detail-main">
+
+            {% if project.overview %}
+                <div class="project-detail-section">
+                    <h2>Project Overview</h2>
+                    <p>{{ project.overview|linebreaks }}</p>
+                </div>
+            {% endif %}
+
+            {% if project.problem %}
+                <div class="project-detail-section">
+                    <h2>The Problem</h2>
+                    <p>{{ project.problem|linebreaks }}</p>
+                </div>
+            {% endif %}
+
+            {% if project.solution %}
+                <div class="project-detail-section">
+                    <h2>The Solution</h2>
+                    <p>{{ project.solution|linebreaks }}</p>
+                </div>
+            {% endif %}
+
+            {% if project.role %}
+                <div class="project-detail-section">
+                    <h2>My Role</h2>
+                    <p>{{ project.role|linebreaks }}</p>
+                </div>
+            {% endif %}
+
+            {% if project.key_features %}
+                <div class="project-detail-section">
+                    <h2>Key Features</h2>
+                    <p>{{ project.key_features|linebreaks }}</p>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <aside class="project-detail-sidebar">
+
+            <div class="project-info-card">
+
+                <h3>Project Information</h3>
+
+                <div class="project-info-item">
+                    <span>Status</span>
+                    <strong>{{ project.get_status_display }}</strong>
+                </div>
+
+                {% if project.start_date %}
+                    <div class="project-info-item">
+                        <span>Started</span>
+                        <strong>{{ project.start_date|date:"M Y" }}</strong>
+                    </div>
+                {% endif %}
+
+                {% if project.completion_date %}
+                    <div class="project-info-item">
+                        <span>Completed</span>
+                        <strong>{{ project.completion_date|date:"M Y" }}</strong>
+                    </div>
+                {% endif %}
+
+                <div class="project-info-technologies">
+                    <h4>Technologies Used</h4>
+
+                    <div class="project-technologies">
+                        {% for technology in project.technologies.all %}
+                            <span>{{ technology.name }}</span>
+                        {% empty %}
+                            <p>Not specified.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

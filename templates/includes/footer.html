@@ -1,0 +1,62 @@
+
+<footer class="site-footer">
+    <div class="footer-container container">
+
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="/" class="footer-logo">AA<span>.</span></a>
+
+                <p>
+                    Engineering ideas, building technology
+                    and creating opportunities.
+                </p>
+            </div>
+
+            <div class="footer-navigation">
+                <h4>Explore</h4>
+                <a href="/">Home</a>
+                <a href="{% url 'core:expertise' %}">Expertise</a>
+                <a href="{% url 'projects:list' %}">Projects</a>
+                <a href="{% url 'ventures:list' %}">Ventures</a>
+                <a href="{% url 'insights:list' %}">Insights</a>
+                <a href="{% url 'core:experience' %}">My Experience & Education</a>
+                <a href="{% url 'core:about' %}">About</a>
+                <a href="{% url 'contact:contact' %}">Contact</a>
+            </div>
+
+            <div class="footer-social">
+                <h4>Connect</h4>
+
+                <a href="https://linkedin.com/in/armstrong-anthony-93a04a405"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+                <a href="https://github.com/tony123-web"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+                <a href="https://linkall.pythonanywhere.com/u/RevTech/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    All Social Links ↗
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; {% now "Y" %} Armstrong Anthony.
+                All rights reserved.
+            </p>
+
+            <a href="{% url 'contact:contact' %}">
+                Let's work together ↗
+            </a>
+        </div>
+
+    </div>
+</footer>

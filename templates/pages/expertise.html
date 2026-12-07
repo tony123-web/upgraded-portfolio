@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Expertise & Skills | Armstrong Anthony{% endblock %}
+
+{% block meta_description %}
+Explore Armstrong Anthony's skills across Python development,
+Mechanical Engineering, technology education and entrepreneurship.
+{% endblock %}
+
+{% block content %}
+
+<section class="expertise-hero container">
+    <span class="section-label">WHAT I BRING TO THE TABLE</span>
+
+    <h1>
+        Skills built through <span>learning and practice.</span>
+    </h1>
+
+    <p>
+        My capabilities span engineering, software development
+        and technology education. I'm continuously learning,
+        applying and improving these skills through practical work.
+    </p>
+</section>
+
+<section class="skills-section container">
+
+    {% regroup skills by category as skill_groups %}
+
+    {% for group in skill_groups %}
+        <div class="skill-category-block">
+
+            <div class="skill-category-heading">
+                <h2>{{ group.grouper.name }}</h2>
+
+                {% if group.grouper.description %}
+                    <p>{{ group.grouper.description }}</p>
+                {% endif %}
+            </div>
+
+            <div class="skills-grid">
+                {% for skill in group.list %}
+                    <article class="skill-card">
+                        <div class="skill-card-header">
+                            <h3>{{ skill.name }}</h3>
+
+                            <span class="skill-level">
+                                {{ skill.get_proficiency_display }}
+                            </span>
+                        </div>
+
+                        {% if skill.description %}
+                            <p>{{ skill.description }}</p>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    {% empty %}
+        <div class="skills-empty">
+            <p>My skills and technical capabilities will be listed here soon.</p>
+        </div>
+    {% endfor %}
+
+</section>
+
+<section class="expertise-cta container">
+    <div class="expertise-cta-content">
+        <h2>Interested in working together?</h2>
+
+        <p>
+            I'm open to meaningful collaborations, technical
+            opportunities and projects where I can contribute
+            and continue growing.
+        </p>
+
+        <a href="{% url 'contact:contact' %}" class="btn btn-primary">
+            Get In Touch
+        </a>
+    </div>
+</section>
+
+{% endblock %}

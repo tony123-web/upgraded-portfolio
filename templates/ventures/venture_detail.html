@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ venture.name }} | Armstrong Anthony{% endblock %}
+
+{% block content %}
+
+<section class="venture-detail-page">
+
+    <a href="{% url 'ventures:list' %}" class="back-to-ventures">
+        ← Back to Ventures
+    </a>
+
+    <div class="venture-detail-hero">
+
+        {% if venture.logo %}
+            <div class="venture-detail-logo">
+                <img src="{{ venture.logo.url }}"
+                     alt="{{ venture.name }} logo">
+            </div>
+        {% endif %}
+
+        <span class="venture-status">
+            {{ venture.get_status_display }}
+        </span>
+
+        <h1>{{ venture.name }}</h1>
+
+        {% if venture.tagline %}
+            <h2>{{ venture.tagline }}</h2>
+        {% endif %}
+
+        <p>{{ venture.short_description }}</p>
+
+        {% if venture.website_url %}
+            <a href="{{ venture.website_url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                Visit Website ↗
+            </a>
+        {% endif %}
+
+    </div>
+
+    {% if venture.overview %}
+        <div class="venture-detail-overview">
+            <h2>About This Venture</h2>
+            <p>{{ venture.overview|linebreaks }}</p>
+        </div>
+    {% endif %}
+
+    {% if venture.divisions.all %}
+        <div class="venture-divisions-section">
+
+            <div class="venture-section-heading">
+                <span class="section-eyebrow">WHAT WE DO</span>
+                <h2>Our <span>Divisions</span></h2>
+            </div>
+
+            <div class="venture-divisions-grid">
+
+                {% for division in venture.divisions.all %}
+
+                    {% if division.is_published %}
+
+                        <article class="venture-division-card">
+
+                            <h3>{{ division.name }}</h3>
+
+                            {% if division.description %}
+                                <p>{{ division.description|linebreaks }}</p>
+                            {% endif %}
+
+                            {% if division.website_url %}
+                                <a href="{{ division.website_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    Explore Division ↗
+                                </a>
+                            {% endif %}
+
+                        </article>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

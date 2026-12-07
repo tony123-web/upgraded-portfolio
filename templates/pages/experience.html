@@ -1,0 +1,177 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Experience & Education | Armstrong Anthony{% endblock %}
+
+{% block content %}
+
+<section class="experience-page">
+
+    <div class="experience-page-hero">
+        <span class="section-eyebrow">MY JOURNEY</span>
+
+        <h1>Experience & <span>Education</span></h1>
+
+        <p>
+            My journey across mechanical engineering, software
+            development, technical work, education, and entrepreneurship.
+            Each experience contributes to how I learn, build, and solve problems.
+        </p>
+    </div>
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+
+    <div class="experience-section">
+
+        <div class="experience-section-heading">
+            <span class="section-eyebrow">WHAT I'VE DONE</span>
+            <h2>Professional <span>Experience</span></h2>
+        </div>
+
+        <div class="experience-timeline">
+
+            {% for item in experiences %}
+
+                <article class="experience-timeline-item">
+
+                    <div class="timeline-marker"></div>
+
+                    <div class="experience-timeline-card">
+
+                        <div class="experience-card-top">
+
+                            <span class="experience-type">
+                                {{ item.get_type_display }}
+                            </span>
+
+                            {% if item.is_current %}
+                                <span class="current-badge">Current</span>
+                            {% endif %}
+
+                        </div>
+
+                        <h3>{{ item.title }}</h3>
+
+                        <h4>{{ item.organization }}</h4>
+
+                        <div class="experience-meta">
+
+                            {% if item.start_date %}
+                                <span>{{ item.start_date|date:"M Y" }}</span>
+                            {% endif %}
+
+                            <span>—</span>
+
+                            {% if item.is_current %}
+                                <span>Present</span>
+                            {% elif item.end_date %}
+                                <span>{{ item.end_date|date:"M Y" }}</span>
+                            {% else %}
+                                <span>Not specified</span>
+                            {% endif %}
+
+                            {% if item.location %}
+                                <span>· {{ item.location }}</span>
+                            {% endif %}
+
+                        </div>
+
+                        {% if item.description %}
+                            <div class="experience-description">
+                                {{ item.description|linebreaks }}
+                            </div>
+                        {% endif %}
+
+                        {% if item.achievements %}
+                            <div class="experience-achievements">
+                                <h5>Key Contributions</h5>
+                                {{ item.achievements|linebreaks }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="experience-empty-state">
+                    <p>Experience records will appear here as they are added.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- EDUCATION -->
+
+    <div class="experience-section education-section">
+
+        <div class="experience-section-heading">
+            <span class="section-eyebrow">ACADEMIC BACKGROUND</span>
+            <h2>Education & <span>Learning</span></h2>
+        </div>
+
+        <div class="education-grid">
+
+            {% for item in education %}
+
+                <article class="education-card">
+
+                    {% if item.is_current %}
+                        <span class="current-badge">Currently Studying</span>
+                    {% endif %}
+
+                    <h3>{{ item.qualification }}</h3>
+
+                    <h4>{{ item.field_of_study }}</h4>
+
+                    <p class="education-institution">
+                        {{ item.institution }}
+                    </p>
+
+                    <div class="education-dates">
+
+                        {% if item.start_date %}
+                            {{ item.start_date|date:"Y" }}
+                        {% endif %}
+
+                        —
+
+                        {% if item.is_current %}
+                            Present
+                        {% elif item.end_date %}
+                            {{ item.end_date|date:"Y" }}
+                        {% else %}
+                            Not specified
+                        {% endif %}
+
+                    </div>
+
+                    {% if item.description %}
+                        <p class="education-description">
+                            {{ item.description|linebreaks }}
+                        </p>
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="experience-empty-state">
+                    <p>Education records will appear here as they are added.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

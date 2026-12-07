@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Resume | Armstrong Anthony{% endblock %}
+
+{% block content %}
+<section class="resume-section">
+    <div class="container">
+
+        <div class="resume-header">
+            <span class="section-label">MY RESUME</span>
+            <h1>Professional Resume</h1>
+            <p>
+                Explore my academic background, technical skills,
+                professional experience, and projects.
+            </p>
+        </div>
+
+        {% if site_settings and site_settings.resume %}
+
+            <div class="resume-actions">
+                <a href="{{ site_settings.resume.url }}"
+                   class="btn btn-primary"
+                   target="_blank"
+                   rel="noopener">
+                    View Resume
+                </a>
+
+                <a href="{{ site_settings.resume.url }}"
+                   class="btn btn-secondary"
+                   download>
+                    Download PDF
+                </a>
+            </div>
+
+            <div class="resume-viewer">
+                <embed
+                    src="{{ site_settings.resume.url }}"
+                    type="application/pdf"
+                    width="100%"
+                    height="100%"
+                >
+            </div>
+
+        {% else %}
+
+            <div class="resume-empty">
+                <h2>Resume Coming Soon</h2>
+                <p>
+                    My professional resume will be available here soon.
+                    In the meantime, explore my experience and projects.
+                </p>
+
+                <a href="{% url 'core:experience' %}" class="btn btn-primary">
+                    View Experience
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ article.title }} | Armstrong Anthony{% endblock %}
+
+{% block content %}
+
+<section class="article-detail-page">
+
+    <a href="{% url 'insights:list' %}" class="back-to-insights">
+        ← Back to Insights
+    </a>
+
+    <header class="article-detail-header">
+
+        {% if article.category %}
+            <span class="insight-category">
+                {{ article.category.name }}
+            </span>
+        {% endif %}
+
+        <h1>{{ article.title }}</h1>
+
+        <p class="article-detail-excerpt">
+            {{ article.excerpt }}
+        </p>
+
+        <div class="article-detail-meta">
+
+            <span>By {{ article.author_name }}</span>
+
+            {% if article.published_at %}
+                <span>{{ article.published_at|date:"F d, Y" }}</span>
+            {% endif %}
+
+        </div>
+
+        {% if article.tags.all %}
+            <div class="article-detail-tags">
+                {% for tag in article.tags.all %}
+                    <span>{{ tag.name }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+    </header>
+
+    {% if article.cover_image %}
+        <div class="article-detail-cover">
+            <img src="{{ article.cover_image.url }}"
+                 alt="{{ article.title }}">
+        </div>
+    {% endif %}
+
+    <div class="article-detail-content">
+        {{ article.content|linebreaks }}
+    </div>
+
+    <div class="article-detail-footer">
+        <a href="{% url 'insights:list' %}">
+            ← Explore More Articles
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

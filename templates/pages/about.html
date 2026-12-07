@@ -1,0 +1,105 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Me | Armstrong Anthony{% endblock %}
+
+{% block meta_description %}
+Learn more about Armstrong Anthony, a Mechanical Engineering student,
+Python backend developer, technology educator and entrepreneur.
+{% endblock %}
+
+{% block content %}
+
+<section class="about-hero container">
+
+    <div class="about-image-wrapper">
+        {% if profile and profile.profile_image %}
+            <img
+                src="{{ profile.profile_image.url }}"
+                alt="{{ profile.full_name }}"
+                class="about-image"
+            >
+        {% else %}
+            <div class="about-image-placeholder">AA</div>
+        {% endif %}
+    </div>
+
+    <div class="about-intro">
+        <span class="section-label">GET TO KNOW ME</span>
+
+        <h1>
+            More than one discipline.
+            <span>One direction.</span>
+        </h1>
+
+        <h2>
+            {% if profile %}
+                {{ profile.professional_title }}
+            {% else %}
+                Engineer. Developer. Educator. Entrepreneur.
+            {% endif %}
+        </h2>
+
+        <p>
+            {% if profile and profile.short_bio %}
+                {{ profile.short_bio }}
+            {% else %}
+                I'm a Mechanical Engineering student, Python backend
+                developer, technology educator and entrepreneur.
+                I enjoy combining engineering thinking and technology
+                to solve practical problems.
+            {% endif %}
+        </p>
+
+        <a href="{% url 'contact:contact' %}" class="btn btn-primary">
+            Let's Connect
+        </a>
+    </div>
+
+</section>
+
+<section class="about-story container">
+
+    <div class="section-heading">
+        <span class="section-label">MY STORY</span>
+        <h2>The journey behind <span>the work.</span></h2>
+    </div>
+
+    <div class="about-story-content">
+        {% if profile and profile.about %}
+            {{ profile.about|linebreaks }}
+        {% else %}
+            <p>
+                My journey brings together engineering, software
+                development, education and entrepreneurship.
+                Each discipline offers a different way to understand
+                problems and develop practical solutions.
+            </p>
+
+            <p>
+                Through my studies in Mechanical Engineering,
+                I continue to build my understanding of engineering
+                principles and design. Alongside this, I develop
+                backend applications with Python and Django,
+                explore technology automation and share knowledge
+                with other learners.
+            </p>
+
+            <p>
+                My entrepreneurial interests have also led me to
+                build initiatives under RevTech Network, bringing
+                together technology education, digital events
+                and device sourcing.
+            </p>
+
+            <p>
+                I'm interested in opportunities where engineering,
+                software and practical innovation intersect.
+            </p>
+        {% endif %}
+    </div>
+
+</section>
+
+{% endblock %}
